@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOPUP MASTER BD</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#050816;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ padding-bottom:80px;
+}
+
+header{
+ position:sticky;
+ top:0;
+ z-index:99;
+ background:rgba(5,8,22,.94);
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid #ffffff15;
+ padding:12px;
+}
+
+.brand{
+ max-width:760px;
+ margin:auto;
+ display:flex;
+ align-items:center;
+ gap:12px;
+}
+
+/* TOPUP MASTER LOGO */
+.logo{
+ width:58px;
+ height:58px;
+ flex-shrink:0;
+ border-radius:18px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ position:relative;
+ background:
+ linear-gradient(135deg,#00d9ff,#6d28d9);
+ box-shadow:
+ 0 0 12px #00d9ff,
+ 0 0 35px #6d28d988;
+ border:2px solid #ffffff55;
+}
+
+.logo:before{
+ content:"";
+ position:absolute;
+ width:42px;
+ height:42px;
+ border:2px solid #fff;
+ border-radius:13px;
+ transform:rotate(45deg);
+ opacity:.8;
+}
+
+.logoText{
+ position:relative;
+ z-index:2;
+ font-size:16px;
+ font-weight:900;
+ line-height:13px;
+ text-align:center;
+ text-shadow:0 2px 5px #000;
+}
+
+.brandTitle{
+ font-size:21px;
+ font-weight:900;
+ letter-spacing:1px;
+ margin:0;
+}
+
+.brandTitle span{
+ color:#00d9ff;
+}
+
+.brandSub{
+ color:#8fa3bd;
+ font-size:11px;
+ margin-top:3px;
+}
+
+.wrap{
+ max-width:760px;
+ margin:auto;
+ padding:15px;
+}
+
+.page{display:none}
+.page.active{display:block}
+
+.hero{
+ border-radius:25px;
+ padding:25px 20px;
+ background:
+ radial-gradient(circle at 85% 20%,#00d9ff55,transparent 25%),
+ radial-gradient(circle at 15% 90%,#7c3aed55,transparent 30%),
+ linear-gradient(135deg,#101b38,#0b1024);
+ border:1px solid #ffffff15;
+ box-shadow:0 15px 40px #0008;
+}
+
+.badge{
+ display:inline-block;
+ padding:6px 11px;
+ border-radius:20px;
+ color:#67e8f9;
+ background:#00d9ff12;
+ border:1px solid #00d9ff55;
+ font-size:11px;
+}
+
+.hero h1{
+ font-size:34px;
+ line-height:1;
+ margin:16px 0 8px;
+}
+
+.hero h1 span{
+ color:#00d9ff;
+}
+
+.hero p{
+ color:#aab8cd;
+ font-size:13px;
+}
+
+.btn{
+ border:0;
+ border-radius:11px;
+ padding:12px 16px;
+ color:#fff;
+ font-weight:bold;
+ cursor:pointer;
+ background:linear-gradient(135deg,#00bcecff,#7c3aed);
+}
+
+.section{
+ margin-top:20px;
+}
+
+.sectionTitle{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:12px;
+}
+
+.sectionTitle h2{
+ margin:0;
+ font-size:20px;
+}
+
+.sectionTitle small{
+ color:#7f91aa;
+}
+
+.search{
+ width:100%;
+ padding:14px;
+ border-radius:12px;
+ border:1px solid #ffffff15;
+ background:#0c1325;
+ color:#fff;
+ outline:none;
+ margin-bottom:13px;
+}
+
+.games{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:11px;
+}
+
+.game{
+ overflow:hidden;
+ border-radius:17px;
+ background:#0d1527;
+ border:1px solid #ffffff12;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.game:hover{
+ transform:translateY(-3px);
+ border-color:#00d9ff66;
+}
+
+.gameArt{
+ height:120px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ position:relative;
+ overflow:hidden;
+}
+
+.gameArt:before{
+ content:"";
+ width:150px;
+ height:150px;
+ border-radius:50%;
+ background:#ffffff18;
+ position:absolute;
+ right:-60px;
+ top:-80px;
+}
+
+.gameLogo{
+ position:relative;
+ z-index:2;
+ font-size:23px;
+ font-weight:900;
+ text-align:center;
+ text-shadow:0 3px 10px #000;
+}
+
+.gameInfo{
+ padding:11px;
+}
+
+.gameName{
+ font-weight:bold;
+}
+
+.gameType{
+ color:#7f91aa;
+ font-size:11px;
+ margin-top:4px;
+}
+
+.panel{
+ background:#0d1527;
+ border:1px solid #ffffff12;
+ border-radius:18px;
+ padding:16px;
+ box-shadow:0 8px 25px #0006;
+}
+
+.back{
+ background:#ffffff0c;
+ margin-bottom:14px;
+}
+
+.head{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ margin-bottom:18px;
+}
+
+.bigLogo{
+ width:75px;
+ height:75px;
+ border-radius:19px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ font-weight:bold;
+ box-shadow:0 8px 20px #0008;
+}
+
+.head h2{
+ margin:0;
+}
+
+.head p{
+ margin:4px 0;
+ color:#8193aa;
+}
+
+.pack{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:13px;
+ margin:9px 0;
+ border-radius:13px;
+ background:#ffffff05;
+ border:1px solid #ffffff0d;
+}
+
+.price{
+ color:#38d9ff;
+ font-weight:bold;
+ margin-top:4px;
+}
+
+.buy{
+ padding:9px 13px;
+}
+
+input,select{
+ width:100%;
+ padding:13px;
+ margin:6px 0 11px;
+ background:#070d1b;
+ color:#fff;
+ border:1px solid #ffffff15;
+ border-radius:11px;
+ outline:none;
+}
+
+label{
+ color:#aebbd0;
+ font-size:13px;
+}
+
+.payBox{
+ display:none;
+ padding:14px;
+ border-radius:13px;
+ background:#080d19;
+ border:1px solid #ffffff12;
+ margin-bottom:10px;
+}
+
+.bkash{
+ color:#ff3c91;
+ font-size:22px;
+ font-weight:bold;
+}
+
+.nagad{
+ color:#ff8a21;
+ font-size:22px;
+ font-weight:bold;
+}
+
+.payNumber{
+ font-size:25px;
+ font-weight:bold;
+ margin:5px 0;
+}
+
+.confirm{
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:12px;
+ color:#fff;
+ font-weight:bold;
+ background:linear-gradient(135deg,#00bcecff,#7c3aed);
+}
+
+.success{
+ display:none;
+ margin-top:12px;
+ padding:13px;
+ border-radius:12px;
+ color:#86efac;
+ background:#052e1b;
+ border:1px solid #22c55e44;
+}
+
+.order{
+ padding:14px;
+ margin:10px 0;
+ border-radius:13px;
+ background:#080e1c;
+ border-left:3px solid #00d9ff;
+ line-height:1.7;
+}
+
+.status{
+ color:#fde68a;
+ background:#78350f;
+ padding:3px 8px;
+ border-radius:20px;
+ font-size:11px;
+}
+
+.profileLogo{
+ width:90px;
+ height:90px;
+ margin:10px auto 15px;
+ border-radius:27px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:linear-gradient(135deg,#00d9ff,#7c3aed);
+ box-shadow:0 0 35px #00d9ff55;
+}
+
+.profileLogoText{
+ font-size:22px;
+ font-weight:900;
+ text-align:center;
+}
+
+.bottom{
+ position:fixed;
+ left:0;
+ right:0;
+ bottom:0;
+ height:72px;
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ background:#070c18f5;
+ backdrop-filter:blur(15px);
+ border-top:1px solid #ffffff12;
+ z-index:100;
+}
+
+.nav{
+ background:none;
+ border:0;
+ color:#71829b;
+ font-size:11px;
+}
+
+.nav span{
+ display:block;
+ font-size:21px;
+ margin-bottom:3px;
+}
+
+.nav.active{
+ color:#00d9ff;
+}
+
+@media(max-width:420px){
+ .hero h1{font-size:29px}
+ .gameArt{height:108px}
+ .gameLogo{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="brand">
+
+<!-- LOGO -->
+<div class="logo">
+ <div class="logoText">
+  TOP<br>UP
+ </div>
+</div>
+
+<div>
+ <div class="brandTitle">
+  <span>TOPUP</span> MASTER BD
+ </div>
+
+ <div class="brandSub">
+  PREMIUM GAMING TOPUP
+ </div>
+</div>
+
+</div>
+
+</header>
+
+
+<div class="wrap">
+
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+
+<div class="hero">
+
+<div class="badge">
+ ⚡ FAST GAMING TOPUP
+</div>
+
+<h1>
+ LEVEL UP<br>
+ <span>YOUR GAME</span>
+</h1>
+
+<p>
+আপনার পছন্দের গেম নির্বাচন করুন এবং সহজে TopUp Package দেখুন।
+</p>
+
+<button class="btn"
+onclick="document.getElementById('search').focus()">
+🎮 Explore Games
+</button>
+
+</div>
+
+
+<div class="section">
+
+<div class="sectionTitle">
+<h2>🎮 ALL GAMES</h2>
+<small>Choose your game</small>
+</div>
+
+<input
+id="search"
+class="search"
+placeholder="🔍 গেমের নাম Search করুন..."
+oninput="searchGames()">
+
+<div id="games" class="games"></div>
+
+</div>
+
+</section>
+
+
+<!-- GAME -->
+
+<section id="game" class="page">
+
+<div class="panel">
+
+<button class="btn back"
+onclick="showPage('home')">
+← Back
+</button>
+
+<div id="gameHead"></div>
+
+<h3>💎 Select Package</h3>
+
+<div id="packages"></div>
+
+</div>
+
+</section>
+
+
+<!-- ORDER -->
+
+<section id="order" class="page">
+
+<div class="panel">
+
+<h2>🛒 Checkout</h2>
+
+<label>Game</label>
+<input id="orderGame" readonly>
+
+<label>Package</label>
+<input id="orderPackage" readonly>
+
+<label>Price</label>
+<input id="orderPrice" readonly>
+
+<label>Player ID / UID</label>
+<input id="uid" placeholder="Player ID / UID">
+
+<label>Your Mobile</label>
+<input id="phone" placeholder="01XXXXXXXXX">
+
+<label>Payment Method</label>
+
+<select id="method" onchange="paymentInfo()">
+
+<option value="">
+Select Payment
+</option>
+
+<option value="bkash">
+bKash — Send Money
+</option>
+
+<option value="nagad">
+Nagad — Send Money
+</option>
+
+</select>
+
+
+<div id="payBox" class="payBox">
+
+<div id="paymentName"></div>
+
+<div id="paymentNumber"
+class="payNumber"></div>
+
+<small style="color:#8292a8">
+উপরের নম্বরে Send Money করে Transaction ID দিন।
+</small>
+
+</div>
+
+
+<label>Transaction ID</label>
+
+<input
+id="trx"
+placeholder="আপনার TrxID">
+
+
+<button class="confirm"
+onclick="submitOrder()">
+⚡ CONFIRM ORDER
+</button>
+
+
+<div id="success" class="success"></div>
+
+</div>
+
+</section>
+
+
+<!-- ORDERS -->
+
+<section id="orders" class="page">
+
+<div class="panel">
+
+<h2>📦 MY ORDERS</h2>
+
+<div id="orderList"></div>
+
+</div>
+
+</section>
+
+
+<!-- PROFILE -->
+
+<section id="profile" class="page">
+
+<div class="panel">
+
+<div class="profileLogo">
+
+<div class="profileLogoText">
+TOP<br>UP
+</div>
+
+</div>
+
+<h2 style="text-align:center">
+TOPUP MASTER BD
+</h2>
+
+<label>Your Name</label>
+<input
+id="profileName"
+placeholder="আপনার নাম">
+
+<label>Your Mobile</label>
+<input
+id="profilePhone"
+placeholder="01XXXXXXXXX">
+
+<button
+class="confirm"
+onclick="saveProfile()">
+💾 SAVE PROFILE
+</button>
+
+</div>
+
+</section>
+
+</div>
+
+
+<!-- NAVIGATION -->
+
+<div class="bottom">
+
+<button
+class="nav active"
+onclick="nav('home',this)">
+<span>🏠</span>
+Home
+</button>
+
+<button
+class="nav"
+onclick="nav('orders',this)">
+<span>📦</span>
+My Orders
+</button>
+
+<button
+class="nav"
+onclick="nav('profile',this)">
+<span>👤</span>
+Profile
+</button>
+
+</div>
+
+
+<script>
+
+const BKASH="01741522953";
+const NAGAD="01344541208";
+
+
+const games=[
+
+{
+name:"Free Fire",
+art:"FREE FIRE",
+color:"linear-gradient(135deg,#ff7a00,#ef1b23)",
+type:"Diamonds",
+packages:[
+["25 Diamonds","৳25"],
+["50 Diamonds","৳45"],
+["100 Diamonds","৳80"],
+["115 Diamonds","৳90"],
+["240 Diamonds","৳180"],
+["355 Diamonds","৳270"],
+["480 Diamonds","৳350"],
+["610 Diamonds","৳450"],
+["850 Diamonds","৳620"],
+["1090 Diamonds","৳790"],
+["1240 Diamonds","৳900"],
+["1450 Diamonds","৳1050"],
+["1590 Diamonds","৳1150"],
+["2180 Diamonds","৳1550"],
+["Weekly Membership","৳160"],
+["Monthly Membership","৳750"]
+]
+},
+
+{
+name:"PUBG Mobile",
+art:"PUBG",
+color:"linear-gradient(135deg,#111827,#f59e0b)",
+type:"UC",
+packages:[
+["60 UC","৳120"],
+["120 UC","৳220"],
+["180 UC","৳320"],
+["325 UC","৳600"],
+["660 UC","৳1200"],
+["1800 UC","৳3000"]
+]
+},
+
+{
+name:"Mobile Legends",
+art:"MLBB",
+color:"linear-gradient(135deg,#075985,#38bdf8)",
+type:"Diamonds",
+packages:[
+["56 Diamonds","৳80"],
+["86 Diamonds","৳120"],
+["172 Diamonds","৳230"],
+["257 Diamonds","৳340"],
+["344 Diamonds","৳450"],
+["706 Diamonds","৳850"]
+]
+},
+
+{
+name:"Call of Duty Mobile",
+art:"CODM",
+color:"linear-gradient(135deg,#111827,#6b7280)",
+type:"CP",
+packages:[
+["80 CP","৳120"],
+["160 CP","৳220"],
+["420 CP","৳550"],
+["880 CP","৳1100"],
+["2400 CP","৳2800"]
+]
+},
+
+{
+name:"Valorant",
+art:"VALORANT",
+color:"linear-gradient(135deg,#7f1d1d,#ef4444)",
+type:"VP",
+packages:[
+["475 VP","৳550"],
+["1000 VP","৳1100"],
+["2050 VP","৳2200"],
+["3650 VP","৳3700"]
+]
+},
+
+{
+name:"eFootball",
+art:"eFOOTBALL",
+color:"linear-gradient(135deg,#064e3b,#10b981)",
+type:"Coins",
+packages:[
+["130 Coins","৳120"],
+["550 Coins","৳450"],
+["1040 Coins","৳850"],
+["2130 Coins","৳1600"]
+]
+},
+
+{
+name:"Genshin Impact",
+art:"GENSHIN",
+color:"linear-gradient(135deg,#0369a1,#67e8f9)",
+type:"Crystals",
+packages:[
+["60 Crystals","৳120"],
+["300 Crystals","৳550"],
+["980 Crystals","৳1600"],
+["1980 Crystals","৳3000"]
+]
+},
+
+{
+name:"Roblox",
+art:"ROBLOX",
+color:"linear-gradient(135deg,#111827,#475569)",
+type:"Robux",
+packages:[
+["80 Robux","৳150"],
+["400 Robux","৳650"],
+["800 Robux","৳1200"],
+["1700 Robux","৳2400"]
+]
+},
+
+{
+name:"Blood Strike",
+art:"BLOOD STRIKE",
+color:"linear-gradient(135deg,#450a0a,#dc2626)",
+type:"Gold",
+packages:[
+["100 Gold","৳100"],
+["300 Gold","৳280"],
+["500 Gold","৳450"],
+["1000 Gold","৳850"]
+]
+},
+
+{
+name:"Clash of Clans",
+art:"CLASH",
+color:"linear-gradient(135deg,#451a03,#b45309)",
+type:"Gems",
+packages:[
+["80 Gems","৳100"],
+["500 Gems","৳550"],
+["1200 Gems","৳1100"],
+["2500 Gems","৳2200"]
+]
+},
+
+{
+name:"Honor of Kings",
+art:"HOK",
+color:"linear-gradient(135deg,#713f12,#eab308)",
+type:"Tokens",
+packages:[
+["80 Tokens","৳120"],
+["240 Tokens","৳350"],
+["400 Tokens","৳550"],
+["800 Tokens","৳1000"]
+]
+},
+
+{
+name:"Farlight 84",
+art:"FARLIGHT",
+color:"linear-gradient(135deg,#4c1d95,#a855f7)",
+type:"Diamonds",
+packages:[
+["100 Diamonds","৳120"],
+["300 Diamonds","৳330"],
+["600 Diamonds","৳650"],
+["1200 Diamonds","৳1200"]
+]
+},
+
+{
+name:"8 Ball Pool",
+art:"8 BALL",
+color:"linear-gradient(135deg,#052e16,#16a34a)",
+type:"Cash",
+packages:[
+["20 Cash","৳100"],
+["50 Cash","৳220"],
+["100 Cash","৳400"],
+["250 Cash","৳850"]
+]
+},
+
+{
+name:"Yalla Ludo",
+art:"YALLA",
+color:"linear-gradient(135deg,#7c2d12,#f97316)",
+type:"Gold",
+packages:[
+["100 Gold","৳100"],
+["500 Gold","৳450"],
+["1000 Gold","৳850"],
+["2500 Gold","৳1900"]
+]
+},
+
+{
+name:"EA FC Mobile",
+art:"FC MOBILE",
+color:"linear-gradient(135deg,#14532d,#22c55e)",
+type:"Points",
+packages:[
+["100 Points","৳150"],
+["500 Points","৳650"],
+["1050 Points","৳1200"],
+["2200 Points","৳2400"]
+]
+}
+
+];
+
+
+function renderGames(list=games){
+
+const box=document.getElementById("games");
+
+box.innerHTML="";
+
+list.forEach((g,i)=>{
+
+const d=document.createElement("div");
+
+d.className="game";
+
+d.innerHTML=`
+
+<div class="gameArt"
+style="background:${g.color}">
+
+<div class="gameLogo">
+${g.art}
+</div>
+
+</div>
+
+<div class="gameInfo">
+
+<div class="gameName">
+${g.name}
+</div>
+
+<div class="gameType">
+${g.type} • TopUp
+</div>
+
+</div>
+
+`;
+
+d.onclick=()=>openGame(i);
+
+box.appendChild(d);
+
+});
+
+}
+
+
+function searchGames(){
+
+const q=
+document.getElementById("search")
+.value.toLowerCase();
+
+renderGames(
+games.filter(g=>
+g.name.toLowerCase().includes(q)
+)
+);
+
+}
+
+
+function openGame(i){
+
+const g=games[i];
+
+document.getElementById("gameHead").innerHTML=`
+
+<div class="head">
+
+<div class="bigLogo"
+style="background:${g.color}">
+${g.art}
+</div>
+
+<div>
+
+<h2>${g.name}</h2>
+
+<p>${g.type} TopUp</p>
+
+</div>
+
+</div>
+
+`;
+
+const box=
+document.getElementById("packages");
+
+box.innerHTML="";
+
+g.packages.forEach(p=>{
+
+const d=document.createElement("div");
+
+d.className="pack";
+
+d.innerHTML=`
+
+<div>
+
+<div>
+<b>${p[0]}</b>
+</div>
+
+<div class="price">
+${p[1]}
+</div>
+
+</div>
+
+<button class="btn buy">
+BUY
+</button>
+
+`;
+
+d.querySelector("button")
+.onclick=()=>{
+selectPackage(g.name,p[0],p[1]);
+};
+
+box.appendChild(d);
+
+});
+
+showPage("game");
+
+}
+
+
+function selectPackage(game,pkg,price){
+
+document.getElementById("orderGame").value=game;
+
+document.getElementById("orderPackage").value=pkg;
+
+document.getElementById("orderPrice").value=price;
+
+showPage("order");
+
+}
+
+
+function paymentInfo(){
+
+const method=
+document.getElementById("method").value;
+
+const box=
+document.getElementById("payBox");
+
+if(method==="bkash"){
+
+document.getElementById("paymentName")
+.innerHTML=
+"<span class='bkash'>bKash</span>";
+
+document.getElementById("paymentNumber")
+.innerText=BKASH;
+
+box.style.display="block";
+
+}
+
+else if(method==="nagad"){
+
+document.getElementById("paymentName")
+.innerHTML=
+"<span class='nagad'>Nagad</span>";
+
+document.getElementById("paymentNumber")
+.innerText=NAGAD;
+
+box.style.display="block";
+
+}
+
+else{
+
+box.style.display="none";
+
+}
+
+}
+
+
+function submitOrder(){
+
+const uid=
+document.getElementById("uid").value.trim();
+
+const phone=
+document.getElementById("phone").value.trim();
+
+const method=
+document.getElementById("method").value;
+
+const trx=
+document.getElementById("trx").value.trim();
+
+if(!uid)return alert("Player ID / UID দিন");
+
+if(!phone)return alert("Mobile Number দিন");
+
+if(!method)return alert("Payment নির্বাচন করুন");
+
+if(!trx)return alert("Transaction ID দিন");
+
+const id=
+"BD"+Date.now().toString().slice(-8);
+
+const order={
+
+id:id,
+
+game:
+document.getElementById("orderGame").value,
+
+package:
+document.getElementById("orderPackage").value,
+
+price:
+document.getElementById("orderPrice").value,
+
+uid:uid,
+
+phone:phone,
+
+payment:method,
+
+trx:trx,
+
+status:"Pending"
+
+};
+
+let orders=
+JSON.parse(
+localStorage.getItem("BD_ORDERS")||"[]"
+);
+
+orders.unshift(order);
+
+localStorage.setItem(
+"BD_ORDERS",
+JSON.stringify(orders)
+);
+
+const success=
+document.getElementById("success");
+
+success.style.display="block";
+
+success.innerHTML=
+"✅ Order Submitted<br>"+
+"Order ID: <b>"+id+"</b><br>"+
+"Status: <span class='status'>Pending</span>";
+
+}
+
+
+function loadOrders(){
+
+const box=
+document.getElementById("orderList");
+
+const orders=
+JSON.parse(
+localStorage.getItem("BD_ORDERS")||"[]"
+);
+
+if(!orders.length){
+
+box.innerHTML=
+"<p style='color:#8292a8'>এখনো কোনো Order নেই।</p>";
+
+return;
+
+}
+
+box.innerHTML="";
+
+orders.forEach(o=>{
+
+const d=document.createElement("div");
+
+d.className="order";
+
+d.innerHTML=
+"<b>"+o.id+"</b><br>"+
+"🎮 "+o.game+"<br>"+
+"📦 "+o.package+"<br>"+
+"💰 "+o.price+"<br>"+
+"🆔 UID: "+o.uid+"<br>"+
+"💳 "+o.payment+"<br>"+
+"🧾 TrxID: "+o.trx+"<br>"+
+"⏳ <span class='status'>"+o.status+"</span>";
+
+box.appendChild(d);
+
+});
+
+}
+
+
+function saveProfile(){
+
+localStorage.setItem(
+"BD_NAME",
+document.getElementById("profileName").value
+);
+
+localStorage.setItem(
+"BD_PHONE",
+document.getElementById("profilePhone").value
+);
+
+alert("Profile Saved ✅");
+
+}
+
+
+function showPage(id){
+
+document
+.querySelectorAll(".page")
+.forEach(p=>
+p.classList.remove("active")
+);
+
+document
+.getElementById(id)
+.classList.add("active");
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+if(id==="orders")
+loadOrders();
+
+}
+
+
+function nav(id,btn){
+
+document
+.querySelectorAll(".nav")
+.forEach(n=>
+n.classList.remove("active")
+);
+
+btn.classList.add("active");
+
+showPage(id);
+
+}
+
+
+window.onload=function(){
+
+renderGames();
+
+document.getElementById("profileName").value=
+localStorage.getItem("BD_NAME")||"";
+
+document.getElementById("profilePhone").value=
+localStorage.getItem("BD_PHONE")||"";
+
+loadOrders();
+
+};
+
+</script>
+
+</body>
+</html>
